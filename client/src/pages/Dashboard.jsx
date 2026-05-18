@@ -1,8 +1,8 @@
 import { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
-import {
 import { API_URL } from '../config';
+import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,

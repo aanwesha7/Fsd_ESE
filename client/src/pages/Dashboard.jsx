@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
 import {
+import { API_URL } from '../config';
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
@@ -39,11 +40,11 @@ const Dashboard = () => {
       try {
         const config = { headers: { Authorization: `Bearer ${user.token}` } };
         // Fetch employees for stats
-        const empRes = await axios.get('http://localhost:5000/api/employees', config);
+        const empRes = await axios.get(`${API_URL}/employees`, config);
         setEmployees(empRes.data.data || empRes.data); // Handle pagination structure or old array structure
         
         // Fetch activities
-        const actRes = await axios.get('http://localhost:5000/api/activities', config);
+        const actRes = await axios.get(`${API_URL}/activities`, config);
         setActivities(actRes.data);
       } catch (error) {
         console.error('Failed to fetch data', error);

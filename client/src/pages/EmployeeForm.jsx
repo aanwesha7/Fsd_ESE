@@ -4,6 +4,7 @@ import { AuthContext } from '../context/AuthContext';
 import { useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { Save, X } from 'lucide-react';
+import { API_URL } from '../config';
 
 const EmployeeForm = () => {
   const { id } = useParams();
@@ -25,7 +26,7 @@ const EmployeeForm = () => {
       const fetchEmployee = async () => {
         try {
           const config = { headers: { Authorization: `Bearer ${user.token}` } };
-          const { data } = await axios.get(`http://localhost:5000/api/employees/${id}`, config);
+          const { data } = await axios.get(`${API_URL}/employees/${id}`, config);
           setFormData({
             name: data.name,
             email: data.email,
@@ -54,10 +55,10 @@ const EmployeeForm = () => {
       };
 
       if (isEdit) {
-        await axios.put(`http://localhost:5000/api/employees/${id}`, payload, config);
+        await axios.put(`${API_URL}/employees/${id}`, payload, config);
         toast.success('Employee updated successfully');
       } else {
-        await axios.post('http://localhost:5000/api/employees', payload, config);
+        await axios.post(`${API_URL}/employees`, payload, config);
         toast.success('Employee created successfully');
       }
       navigate('/employees');

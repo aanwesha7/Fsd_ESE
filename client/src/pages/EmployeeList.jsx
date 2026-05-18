@@ -4,6 +4,7 @@ import { AuthContext } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 import { Search, Edit, Trash2, UserPlus, SlidersHorizontal, Download, ChevronLeft, ChevronRight } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { API_URL } from '../config';
 
 const EmployeeList = () => {
   const { user } = useContext(AuthContext);
@@ -20,7 +21,7 @@ const EmployeeList = () => {
   const fetchEmployees = async () => {
     try {
       const config = { headers: { Authorization: `Bearer ${user.token}` } };
-      let url = `http://localhost:5000/api/employees`;
+      let url = `${API_URL}/employees`;
       const params = new URLSearchParams();
       if (search) params.append('q', search);
       if (department) params.append('department', department);
@@ -55,7 +56,7 @@ const EmployeeList = () => {
     if (window.confirm('Are you sure you want to delete this employee?')) {
       try {
         const config = { headers: { Authorization: `Bearer ${user.token}` } };
-        await axios.delete(`http://localhost:5000/api/employees/${id}`, config);
+        await axios.delete(`${API_URL}/employees/${id}`, config);
         toast.success('Employee deleted');
         fetchEmployees();
       } catch (error) {

@@ -3,6 +3,7 @@ import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
 import { Sparkles, Medal, UserCheck, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { API_URL } from '../config';
 
 const AiInsights = () => {
   const { user } = useContext(AuthContext);
@@ -18,7 +19,7 @@ const AiInsights = () => {
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/employees?limit=1000', {
+        const { data } = await axios.get(`${API_URL}/employees?limit=1000`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         setEmployees(data.data || data);
@@ -34,7 +35,7 @@ const AiInsights = () => {
     setLoadingRec(true);
     setRecommendation('');
     try {
-      const { data } = await axios.post('http://localhost:5000/api/ai/recommend', 
+      const { data } = await axios.post(`${API_URL}/ai/recommend`, 
         { employeeId: selectedEmployee },
         { headers: { Authorization: `Bearer ${user.token}` }}
       );
@@ -50,7 +51,7 @@ const AiInsights = () => {
     setLoadingRank(true);
     setRanking('');
     try {
-      const { data } = await axios.post('http://localhost:5000/api/ai/rank', 
+      const { data } = await axios.post(`${API_URL}/ai/rank`, 
         { department: departmentForRanking },
         { headers: { Authorization: `Bearer ${user.token}` }}
       );

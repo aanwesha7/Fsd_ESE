@@ -1,0 +1,104 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "HR Analytics API",
+  "collectionId": "1a2b3c4d-5e6f-7g8h-9i0j",
+  "dateExported": "2024-05-18T10:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "containerId": "",
+      "sortNum": 10000,
+      "headers": [],
+      "colId": "1a2b3c4d-5e6f-7g8h-9i0j",
+      "name": "Signup",
+      "url": "http://localhost:5000/api/auth/signup",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 20000,
+      "headers": [],
+      "colId": "1a2b3c4d-5e6f-7g8h-9i0j",
+      "name": "Login",
+      "url": "http://localhost:5000/api/auth/login",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 30000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "colId": "1a2b3c4d-5e6f-7g8h-9i0j",
+      "name": "Get Employees",
+      "url": "http://localhost:5000/api/employees",
+      "method": "GET"
+    },
+    {
+      "containerId": "",
+      "sortNum": 40000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "colId": "1a2b3c4d-5e6f-7g8h-9i0j",
+      "name": "Add Employee",
+      "url": "http://localhost:5000/api/employees",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"department\": \"Engineering\",\n  \"skills\": [\"React\", \"Node\"],\n  \"performanceScore\": 85,\n  \"experience\": 3\n}"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 50000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "colId": "1a2b3c4d-5e6f-7g8h-9i0j",
+      "name": "AI Recommend",
+      "url": "http://localhost:5000/api/ai/recommend",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"employeeId\": \"REPLACE_WITH_EMPLOYEE_ID\"\n}"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 60000,
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "colId": "1a2b3c4d-5e6f-7g8h-9i0j",
+      "name": "AI Rank",
+      "url": "http://localhost:5000/api/ai/rank",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"department\": \"Engineering\"\n}"
+      }
+    }
+  ]
+}
